@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-07-08T13:52:44.285151",
+  "dataset_shape": {
+    "rows": 10,
+    "columns": 8
+  },
+  "dimensions": {
+    "accuracy": {
+      "dimension": "accuracy",
+      "score": 90.0,
+      "traffic_light": "green",
+      "findings": "country_code: 9/10 valores coinciden con la referencia.",
+      "details": {
+        "checked_values": 10,
+        "matching_values": 9
+      }
+    },
+    "completeness": {
+      "dimension": "completeness",
+      "score": 97.5,
+      "traffic_light": "green",
+      "findings": "1 de 40 valores requeridos estan vacios. Columnas con mas vacios: email (1 faltantes).",
+      "details": {
+        "missing_cells": 1,
+        "total_cells": 40
+      }
+    },
+    "consistency": {
+      "dimension": "consistency",
+      "score": 90.0,
+      "traffic_light": "green",
+      "findings": "country_code vs country_code_billing: 9/10 coinciden.",
+      "details": {
+        "compared": 10,
+        "matching": 9
+      }
+    },
+    "validity": {
+      "dimension": "validity",
+      "score": 88.89,
+      "traffic_light": "green",
+      "findings": "email: 8/9 valores validos. country_code: 9/10 valores validos. age: 7/8 valores validos.",
+      "details": {
+        "checked": 27,
+        "valid": 24
+      }
+    },
+    "uniqueness": {
+      "dimension": "uniqueness",
+      "score": 100.0,
+      "traffic_light": "green",
+      "findings": "0 registros duplicados de 10, segun clave: customer_id.",
+      "details": {
+        "duplicates": 0,
+        "total_rows": 10
+      }
+    },
+    "timeliness": {
+      "dimension": "timeliness",
+      "score": 70.0,
+      "traffic_light": "yellow",
+      "findings": "7/10 registros actualizados dentro de 30 dias (frecuencia esperada).",
+      "details": {
+        "within_frequency": 7,
+        "max_age_days": 30
+      }
+    },
+    "referential_integrity": {
+      "dimension": "referential_integrity",
+      "score": 90.0,
+      "traffic_light": "green",
+      "findings": "country_code: 9/10 llaves foraneas validas.",
+      "details": {
+        "checked": 10,
+        "valid": 9
+      }
+    },
+    "reasonableness": {
+      "dimension": "reasonableness",
+      "score": 88.89,
+      "traffic_light": "green",
+      "findings": "age: 7/8 valores dentro de rango plausible. purchase_amount: 9/10 valores dentro de rango plausible.",
+      "details": {
+        "checked": 18,
+        "valid": 16
+      }
+    },
+    "currency": {
+      "dimension": "currency",
+      "score": 90.0,
+      "traffic_light": "green",
+      "findings": "purchase_amount: 8/10 valores vigentes (antiguedad maxima aceptada: 90 dias). country_code: 10/10 valores vigentes (antiguedad maxima aceptada: 365 dias).",
+      "details": {
+        "checked": 20,
+        "current": 18
+      }
+    }
+  },
+  "overall_score": 89.48,
+  "overall_traffic_light": "green",
+  "dimensions_evaluated": 9,
+  "dimensions_not_evaluated": 0
+}

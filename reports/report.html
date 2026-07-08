@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte de Calidad de Datos</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; margin: 40px; background: #f7f7f9; color: #222; }
+  h1 { font-size: 22px; }
+  .summary { background: #fff; padding: 16px 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #e5e5e5; }
+  th { background: #333; color: #fff; }
+  .light { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .green { background: #2e7d32; }
+  .yellow { background: #f9a825; }
+  .red { background: #c62828; }
+  .n_a { background: #9e9e9e; }
+  .findings { font-size: 13px; color: #555; }
+  .score { font-weight: bold; }
+</style>
+</head>
+<body>
+  <h1>Reporte de Calidad de Datos (9 Dimensiones DMBOK2-R1)</h1>
+  <div class="summary">
+    <p>Generado: 2026-07-08T13:52:44.285151</p>
+    <p>Dataset: 10 filas x 8 columnas</p>
+    <p>Score general: <span class="score">89.48</span>
+       <span class="light green"></span>green</p>
+    <p>Dimensiones evaluadas: 9/9</p>
+  </div>
+  <table>
+    <tr><th>Dimension</th><th>Semaforo</th><th>Score</th><th>Hallazgos</th></tr>
+    
+    <tr>
+      <td>Accuracy</td>
+      <td><span class="light green"></span>green</td>
+      <td>90.00</td>
+      <td class="findings">country_code: 9/10 valores coinciden con la referencia.</td>
+    </tr>
+    
+    <tr>
+      <td>Completeness</td>
+      <td><span class="light green"></span>green</td>
+      <td>97.50</td>
+      <td class="findings">1 de 40 valores requeridos estan vacios. Columnas con mas vacios: email (1 faltantes).</td>
+    </tr>
+    
+    <tr>
+      <td>Consistency</td>
+      <td><span class="light green"></span>green</td>
+      <td>90.00</td>
+      <td class="findings">country_code vs country_code_billing: 9/10 coinciden.</td>
+    </tr>
+    
+    <tr>
+      <td>Validity</td>
+      <td><span class="light green"></span>green</td>
+      <td>88.89</td>
+      <td class="findings">email: 8/9 valores validos. country_code: 9/10 valores validos. age: 7/8 valores validos.</td>
+    </tr>
+    
+    <tr>
+      <td>Uniqueness</td>
+      <td><span class="light green"></span>green</td>
+      <td>100.00</td>
+      <td class="findings">0 registros duplicados de 10, segun clave: customer_id.</td>
+    </tr>
+    
+    <tr>
+      <td>Timeliness</td>
+      <td><span class="light yellow"></span>yellow</td>
+      <td>70.00</td>
+      <td class="findings">7/10 registros actualizados dentro de 30 dias (frecuencia esperada).</td>
+    </tr>
+    
+    <tr>
+      <td>Referential Integrity</td>
+      <td><span class="light green"></span>green</td>
+      <td>90.00</td>
+      <td class="findings">country_code: 9/10 llaves foraneas validas.</td>
+    </tr>
+    
+    <tr>
+      <td>Reasonableness</td>
+      <td><span class="light green"></span>green</td>
+      <td>88.89</td>
+      <td class="findings">age: 7/8 valores dentro de rango plausible. purchase_amount: 9/10 valores dentro de rango plausible.</td>
+    </tr>
+    
+    <tr>
+      <td>Currency</td>
+      <td><span class="light green"></span>green</td>
+      <td>90.00</td>
+      <td class="findings">purchase_amount: 8/10 valores vigentes (antiguedad maxima aceptada: 90 dias). country_code: 10/10 valores vigentes (antiguedad maxima aceptada: 365 dias).</td>
+    </tr>
+    
+  </table>
+</body>
+</html>

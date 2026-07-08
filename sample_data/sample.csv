@@ -1,0 +1,11 @@
+customer_id,email,country_code,country_code_billing,signup_date,age,purchase_amount,last_updated
+1001,ana.perez@example.com,CL,CL,2025-01-15,34,120.50,2026-06-25
+1002,juan.gomez@example.com,AR,AR,2025-03-02,29,89.90,2026-06-20
+1003,,PE,PE,2025-02-11,45,250.00,2026-05-01
+1004,maria.lopez@example,MX,MX,2025-04-19,,60.00,2026-06-30
+1005,carlos.diaz@example.com,ZZ,ZZ,2025-05-05,150,999999.00,2026-03-10
+1006,laura.rios@example.com,CO,CO,2025-01-30,38,45.75,2026-06-28
+1007,pedro.sole@example.com,US,AR,2025-06-01,27,300.10,2026-06-29
+1008,pedro.sole@example.com,US,US,2025-06-01,27,300.10,2026-06-29
+1009,sofia.mena@example.com,CL,CL,2025-02-20,,110.00,2026-01-05
+1010,tomas.silva@example.com,PE,PE,2025-03-15,52,75.30,2026-06-15

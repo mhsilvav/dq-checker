@@ -1,0 +1,103 @@
+# config_example.yaml
+# ---------------------------------------------------------------------------
+# Archivo de configuracion de ejemplo para dq_checker.py
+#
+# Las dimensiones 1 (accuracy), 6 (timeliness), 8 (reasonableness) y
+# 9 (accessibility) requieren contexto externo (datos de referencia,
+# frecuencia de actualizacion esperada, reglas de negocio o metadata de
+# acceso). Si una seccion no se incluye aqui, esa dimension se marcara
+# como "n_a" (no evaluada) en el reporte, en lugar de asumir un valor.
+#
+# Ajusta las rutas y reglas segun tu propio dataset.
+# ---------------------------------------------------------------------------
+
+# 1. ACCURACY
+# Compara valores de una columna contra un archivo de referencia
+# (por ejemplo, un catalogo maestro de codigos de pais, productos, etc.)
+accuracy:
+  checks:
+    - column: country_code
+      reference_file: sample_data/reference_countries.csv
+      reference_column: iso_code
+
+# 2. COMPLETENESS
+# Lista de columnas que deben estar siempre completas (obligatorias).
+# Si se omite, se evaluan todas las columnas del dataset.
+completeness:
+  required_columns:
+    - customer_id
+    - email
+    - country_code
+    - signup_date
+
+# 3. CONSISTENCY
+# Pares de columnas que deberian coincidir entre si (por ejemplo,
+# el mismo campo repetido en dos sistemas o dos columnas del dataset).
+consistency:
+  column_pairs:
+    - [country_code, country_code_billing]
+
+# 4. VALIDITY
+# Reglas de formato y de negocio por columna: expresiones regulares,
+# valores permitidos, o rangos numericos.
+validity:
+  rules:
+    - column: email
+      regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+    - column: country_code
+      allowed_values: ["CL", "AR", "PE", "CO", "MX", "US"]
+    - column: age
+      min: 0
+      max: 120
+
+# 5. UNIQUENESS
+# Columna(s) que identifican de forma unica a cada entidad/registro.
+# Si se omite, se evalua la fila completa.
+uniqueness:
+  key_columns:
+    - customer_id
+
+# 6. TIMELINESS
+# Columna de fecha y la frecuencia maxima esperada de actualizacion (en dias).
+timeliness:
+  date_column: last_updated
+  max_age_days: 30
+  # reference_date: "2026-07-06"  # opcional, por defecto usa la fecha actual
+
+# 7. REFERENTIAL INTEGRITY
+# Verifica que los valores de una columna (llave foranea) existan en
+# un archivo de referencia (llave primaria de otra tabla/dataset).
+referential_integrity:
+  checks:
+    - column: country_code
+      reference_file: sample_data/reference_countries.csv
+      reference_column: iso_code
+
+# 8. REASONABLENESS
+# Rangos plausibles de negocio para columnas numericas (distinto de
+# validity: aqui se evalua si el valor tiene sentido en el contexto,
+# no solo si cumple un formato).
+reasonableness:
+  rules:
+    - column: age
+      min: 0
+      max: 100
+    - column: purchase_amount
+      min: 0
+      max: 5000
+
+# 9. CURRENCY (Vigencia)
+# Mide si un VALOR sigue reflejando la realidad actual, sin importar cuando
+# se cargo el registro. Es distinto de timeliness: aqui cada columna puede
+# tener su propia fecha de referencia y su propia antiguedad maxima
+# aceptable, porque no todos los atributos "caducan" al mismo ritmo
+# (un monto de compra pierde vigencia mucho mas rapido que un pais).
+currency:
+  checks:
+    - column: purchase_amount
+      date_column: last_updated
+      max_age_days: 90
+    - column: country_code
+      date_column: last_updated
+      max_age_days: 365
+  # reference_date: "2026-07-06"  # opcional, por defecto usa la fecha actual
