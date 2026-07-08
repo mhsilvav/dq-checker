@@ -9,9 +9,7 @@ plataforma especifica. Solo Python y un archivo CSV.
 
 ## Por qué existe esta herramienta?
 
-Muchos equipos hablan de "calidad de datos" en abstracto, pero pocas veces la miden de forma estructurada. Este script traduce el marco
-DMBOK2-R1 en checks concretos y reproducibles, para que cualquier persona, sin importar su experiencia tecnica, pueda correr una
-evaluacion rapida sobre un dataset y entender que tan confiable es.
+Muchos equipos hablan de "calidad de datos" en abstracto, pero pocas veces la miden de forma estructurada. Este script traduce el marco DMBOK2-R1 en checks concretos y reproducibles, para que cualquier persona, sin importar su experiencia tecnica, pueda correr una evaluacion rapida sobre un dataset y entender que tan confiable es.
 
 ## Instalación
 
@@ -48,8 +46,7 @@ Parámetros disponibles:
 | `--output-html` | no          | Ruta de salida del reporte HTML (default: `reports/report.html`) |
 | `--quiet`       | no          | No imprime el reporte en la consola                              |
 
-Si se ejecuta sin `--config`, el script sigue funcionando: evalua las dimensiones que se pueden calcular solo a partir de los datos
-(completeness y uniqueness) y marca el resto como no evaluadas (`n_a`), en vez de asumir valores que no puede sustentar.
+Si se ejecuta sin `--config`, el script sigue funcionando: evalua las dimensiones que se pueden calcular solo a partir de los datos (completeness y uniqueness) y marca el resto como no evaluadas (`n_a`), en vez de asumir valores que no puede sustentar.
 
 ## Uso como libreria
 
@@ -76,79 +73,47 @@ Cada dimension responde una pregunta distinta sobre tus datos. Ninguna por si so
 ### 1. Accuracy (Exactitud)
 
 **Pregunta que responde:** ¿el valor representa correctamente la realidad?
-Un dato puede estar presente, tener el formato correcto y aun asi ser
-incorrecto: por ejemplo, un codigo de pais que existe en el catalogo
-pero no corresponde al cliente real. Medir esto requiere comparar
-contra una fuente de verdad externa (un catalogo maestro, un sistema
-de origen, una regla de negocio validada). Por eso esta dimension
-necesita configuracion adicional (`accuracy.checks` en el YAML).
+Un dato puede estar presente, tener el formato correcto y aun asi ser incorrecto: por ejemplo, un codigo de pais que existe en el catalogo pero no corresponde al cliente real. Medir esto requiere comparar contra una fuente de verdad externa (un catalogo maestro, un sistema de origen, una regla de negocio validada). Por eso esta dimension necesita configuracion adicional (`accuracy.checks` en el YAML).
 
 ### 2. Completeness (Completitud)
 
 **Pregunta que responde:** ¿faltan valores donde deberian existir?
-Se mide el porcentaje de celdas con datos frente al total de celdas
-esperadas en las columnas que definiste como obligatorias. Un campo
-de email vacio en un registro de cliente es un problema de
-completitud.
+Se mide el porcentaje de celdas con datos frente al total de celdas esperadas en las columnas que definiste como obligatorias. Un campo de email vacio en un registro de cliente es un problema de completitud.
 
 ### 3. Consistency (Consistencia)
 
 **Pregunta que responde:** ¿el mismo dato coincide entre distintas columnas o sistemas?
-Por ejemplo, si el pais de envio y el pais de facturacion deberian
-coincidir para la mayoria de los clientes, esta dimension mide en que
-porcentaje realmente lo hacen. Util para detectar datos que se
-capturaron dos veces y quedaron desalineados.
+Por ejemplo, si el pais de envio y el pais de facturacion deberian coincidir para la mayoria de los clientes, esta dimension mide en que porcentaje realmente lo hacen. Util para detectar datos que se capturaron dos veces y quedaron desalineados.
 
 ### 4. Validity (Validez)
 
 **Pregunta que responde:** ¿el valor cumple el formato y las reglas de negocio esperadas?
-Un email sin arroba, una edad negativa, o un codigo de pais que no
-existe en la lista de valores permitidos son problemas de validez.
-Se configura con expresiones regulares, listas de valores permitidos o
-rangos numericos.
+Un email sin arroba, una edad negativa, o un codigo de pais que no existe en la lista de valores permitidos son problemas de validez. Se configura con expresiones regulares, listas de valores permitidos o rangos numericos.
 
 ### 5. Uniqueness (Unicidad)
 
 **Pregunta que responde:** ¿hay registros duplicados que deberian ser uno solo?
-Se calcula sobre una o mas columnas que identifican a la entidad (por
-ejemplo, `customer_id`). Si el mismo cliente aparece dos veces, la
-unicidad baja.
+Se calcula sobre una o mas columnas que identifican a la entidad (por ejemplo, `customer_id`). Si el mismo cliente aparece dos veces, la unicidad baja.
 
 ### 6. Timeliness (Oportunidad)
 
 **Pregunta que responde:** ¿los datos estan disponibles y actualizados dentro de la frecuencia que el negocio espera?
-Un dato puede ser exacto y estar bien formado, pero si no se actualizo
-en meses, deja de ser util para tomar decisiones. Se configura con una
-columna de fecha y la cantidad maxima de dias de antiguedad aceptable.
+Un dato puede ser exacto y estar bien formado, pero si no se actualizo en meses, deja de ser util para tomar decisiones. Se configura con una columna de fecha y la cantidad maxima de dias de antiguedad aceptable.
 
 ### 7. Referential Integrity (Integridad Referencial)
 
 **Pregunta que responde:** ¿las relaciones entre tablas son validas?
-Si una columna es una llave foranea (por ejemplo, un codigo de pais
-que deberia existir en una tabla maestra de paises), esta dimension
-verifica que ese valor efectivamente exista en la tabla de referencia.
-Es distinta de accuracy: aqui no importa si el dato "tiene sentido" en
-el negocio, sino si la relacion entre las tablas no esta rota.
+Si una columna es una llave foranea (por ejemplo, un codigo de pais que deberia existir en una tabla maestra de paises), esta dimension verifica que ese valor efectivamente exista en la tabla de referencia. Es distinta de accuracy: aqui no importa si el dato "tiene sentido" en el negocio, sino si la relacion entre las tablas no esta rota.
 
 ### 8. Reasonableness (Razonabilidad)
 
 **Pregunta que responde:** ¿el valor es plausible dentro del contexto de negocio, aunque cumpla el formato?
-Una edad de 150 años puede ser un numero valido tecnicamente (entero,
-positivo), pero no es razonable para una persona. Esta dimension exige
-rangos definidos por quien conoce el negocio, no solo reglas de
-formato.
+Una edad de 150 años puede ser un numero valido tecnicamente (entero, positivo), pero no es razonable para una persona. Esta dimension exige rangos definidos por quien conoce el negocio, no solo reglas de formato.
 
 ### 9. Currency (Vigencia)
 
 **Pregunta que responde:** ¿el valor sigue reflejando la realidad actual?
-Es distinta de timeliness. Timeliness pregunta si el dato llego y se
-actualizo dentro del ciclo esperado (el proceso funciona a tiempo).
-Currency pregunta si, mas alla de cuando llego, el valor sigue siendo
-verdad hoy. Cada atributo pierde vigencia a un ritmo distinto: un
-precio puede quedar obsoleto en un dia, mientras que la direccion de
-un cliente puede seguir siendo valida por años. Por eso esta dimension
-se configura columna por columna, con su propia fecha de referencia y
-su propia antiguedad maxima aceptable.
+Es distinta de timeliness. Timeliness pregunta si el dato llego y se actualizo dentro del ciclo esperado (el proceso funciona a tiempo). Currency pregunta si, mas alla de cuando llego, el valor sigue siendo verdad hoy. Cada atributo pierde vigencia a un ritmo distinto: un precio puede quedar obsoleto en un dia, mientras que la direccion de un cliente puede seguir siendo valida por años. Por eso esta dimension se configura columna por columna, con su propia fecha de referencia y su propia antiguedad maxima aceptable.
 
 ## Semáforo y score
 
@@ -161,19 +126,11 @@ Cada dimension recibe un score de 0 a 100 y un color:
 | menos de 50                  | Rojo              |
 | sin configuracion suficiente | N/A (no evaluado) |
 
-El score general es el promedio de las dimensiones que si pudieron evaluarse. Las dimensiones marcadas como N/A no se incluyen en el
-promedio ni penalizan el resultado, para no confundir "no lo medimos" con "esta mal".
+El score general es el promedio de las dimensiones que si pudieron evaluarse. Las dimensiones marcadas como N/A no se incluyen en el promedio ni penalizan el resultado, para no confundir "no lo medimos" con "esta mal".
 
 ## Configuración (YAML)
 
-Las dimensiones 1 (accuracy), 6 (timeliness), 8 (reasonableness) y 9
-(currency) requieren contexto que no puede inferirse solo del
-archivo de datos: datos de referencia, frecuencia esperada de
-actualizacion, o el ritmo de decaimiento propio de cada atributo. Revisa
-`config_example.yaml` para ver la estructura completa y los
-comentarios de cada seccion. Si una seccion no se incluye, esa
-dimension se reporta como N/A en lugar de forzar un resultado sin
-respaldo.
+Las dimensiones 1 (accuracy), 6 (timeliness), 8 (reasonableness) y 9 (currency) requieren contexto que no puede inferirse solo del archivo de datos: datos de referencia, frecuencia esperada de actualizacion, o el ritmo de decaimiento propio de cada atributo. Revisa `config_example.yaml` para ver la estructura completa y los comentarios de cada seccion. Si una seccion no se incluye, esa dimension se reporta como N/A en lugar de forzar un resultado sin respaldo.
 
 ## Alcance y limitaciones
 
