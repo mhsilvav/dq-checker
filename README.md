@@ -154,10 +154,11 @@ dq-checker/
 └── reports/                Carpeta de salida para reportes JSON/HTML
 ```
 
-## Autor
-
-Mariano Silva - https://www.linkedin.com/in/masilvav/
-
 ## Licencia
 
 MIT. Uso libre para fines educativos y practicos.
+
+## Autor
+
+Mariano Silva - [linkedin.com/in/masilvav](https://www.linkedin.com/in/masilvav/)
+
